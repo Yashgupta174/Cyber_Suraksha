@@ -18,6 +18,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Enable Protection"
+        android:layout_marginBottom="20dp"
         android:textColor="#FFFFFF"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -49,6 +50,7 @@
         android:text="For SMS"
         android:textColor="#E8F2FF"
         android:textSize="16sp"
+        android:layout_marginBottom="10dp"
         android:layout_marginTop="28dp"
         app:layout_constraintTop_toBottomOf="@id/subtitle_enable"
         app:layout_constraintStart_toStartOf="parent"
@@ -57,6 +59,7 @@
 
     <Switch
         android:id="@+id/switch1"
+        android:layout_marginBottom="10dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintBaseline_toBaselineOf="@id/label_sms"
@@ -66,6 +69,7 @@
     <TextView
         android:id="@+id/label_email"
         android:layout_width="0dp"
+        android:layout_marginBottom="10dp"
         android:layout_height="wrap_content"
         android:text="For E-mail"
         android:textColor="#E8F2FF"
@@ -77,6 +81,7 @@
 
     <Switch
         android:id="@+id/switch2"
+        android:layout_marginBottom="10dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintBaseline_toBaselineOf="@id/label_email"
@@ -86,6 +91,7 @@
     <TextView
         android:id="@+id/label_browser"
         android:layout_width="0dp"
+        android:layout_marginBottom="10dp"
         android:layout_height="wrap_content"
         android:text="For Browsers Notification"
         android:textColor="#E8F2FF"
@@ -97,6 +103,7 @@
 
     <Switch
         android:id="@+id/switch3"
+        android:layout_marginBottom="10dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintBaseline_toBaselineOf="@id/label_browser"
@@ -109,6 +116,7 @@
         android:layout_height="wrap_content"
         android:text="For link"
         android:textColor="#E8F2FF"
+        android:layout_marginBottom="10dp"
         android:textSize="16sp"
         android:layout_marginTop="18dp"
         app:layout_constraintTop_toBottomOf="@id/label_browser"
@@ -119,6 +127,7 @@
         android:id="@+id/switch4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
         app:layout_constraintBaseline_toBaselineOf="@id/label_link"
         app:layout_constraintEnd_toEndOf="parent"/>
 
@@ -133,6 +142,7 @@
         android:textSize="13sp"
         android:gravity="center"
         android:paddingStart="12dp"
+        android:layout_marginBottom="20dp"
         android:paddingEnd="12dp"
         android:layout_marginTop="28dp"
         app:layout_constraintBottom_toTopOf="@+id/get_started_divider"

@@ -3,6 +3,7 @@ package com.example.cyber_suraksha;
 import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.*;
 import android.media.ExifInterface;
@@ -481,13 +482,11 @@ public class MainActivity extends AppCompatActivity {
 
     // ---------- network: send to Supabase Edge Function ----------
     private void sendVerificationToServer(String utr, String txnId, String amount) {
-        // 1) Basic URL check — make sure you set real values above
         if (SUPABASE_FUNCTION_URL.contains("YOUR-PROJECT") || SUPABASE_ANON_KEY.contains("YOUR_")) {
             showSimpleAlert("Config error", "Replace SUPABASE_FUNCTION_URL and SUPABASE_ANON_KEY with real values.");
             return;
         }
 
-        // 2) Connectivity check
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         boolean hasNet = false;
         if (cm != null) {
@@ -508,28 +507,35 @@ public class MainActivity extends AppCompatActivity {
             payload.put("amount", amount != null ? amount : JSONObject.NULL);
             payload.put("transaction_id", txnId != null ? txnId : JSONObject.NULL);
 
-            Log.d(TAG, "POST -> " + SUPABASE_FUNCTION_URL + " payload=" + payload.toString());
-
             JsonObjectRequest request = new JsonObjectRequest(
                     Request.Method.POST,
                     SUPABASE_FUNCTION_URL,
                     payload,
-                    // inside your Volley response listener (JsonObjectRequest success)
                     response -> {
-                        Log.d(TAG, "verify response: " + response.toString());
-                        // require response.has("success") and it must be true
+                        // parse server response
                         boolean success = response.optBoolean("success", false);
+                        String reason = response.optString("reason", "").toLowerCase(Locale.ROOT);
+
                         if (success) {
-                            showSimpleAlert("Verified", "Payment looks genuine.");
+                            // Payment verified -> open verified activity
+                            Intent intent = new Intent(MainActivity.this, result_payment_verified.class);
+                            intent.putExtra("amount", amount);
+                            intent.putExtra("transaction_id", txnId);
+                            intent.putExtra("utr", utr);
+                            startActivity(intent);
                         } else {
-                            // show not verified (reason or message)
-                            String reason = response.optString("reason", response.optString("message", "Payment not verified"));
-                            showSimpleAlert("Not Verified", reason);
+                            // Any non-success -> treat as "not verified / fraud"
+                            // (also check reason text if needed)
+                            Intent intent = new Intent(MainActivity.this, activity_payment_result_fraud.class);
+                            intent.putExtra("amount", amount);
+                            intent.putExtra("transaction_id", txnId);
+                            intent.putExtra("utr", utr);
+                            intent.putExtra("reason", reason);
+                            startActivity(intent);
                         }
                     },
-
                     error -> {
-                        String logMsg = "verify request failed: " + error.toString();
+                        // network / HTTP error handler
                         int status = -1;
                         String body = null;
                         if (error.networkResponse != null) {
@@ -538,24 +544,49 @@ public class MainActivity extends AppCompatActivity {
                                 body = new String(error.networkResponse.data, "UTF-8");
                             } catch (Exception ignored) {}
                         }
-                        Log.e(TAG, logMsg + " status=" + status + " body=" + body);
+
+                        // If server returned a JSON body, try parse it and decide
+                        if (body != null) {
+                            try {
+                                JSONObject obj = new JSONObject(body);
+                                boolean success = obj.optBoolean("success", false);
+                                String reason = obj.optString("reason", "").toLowerCase(Locale.ROOT);
+                                if (!success) {
+                                    // server indicates not found / mismatch -> open fraud
+                                    Intent intent = new Intent(MainActivity.this, activity_payment_result_fraud.class);
+                                    intent.putExtra("amount", amount);
+                                    intent.putExtra("transaction_id", txnId);
+                                    intent.putExtra("utr", utr);
+                                    intent.putExtra("reason", reason);
+                                    startActivity(intent);
+                                    return;
+                                }
+                            } catch (Exception ex) {
+                                // ignore parse error and continue to show network message
+                            }
+                        }
+
+                        // otherwise show user-friendly network error
                         String userMsg = "Failed to reach server.";
-                        if (status == 401) userMsg = "Unauthorised (check anon key).";
+                        if (status == 401) userMsg = "Unauthorized (check anon key).";
                         else if (status == 404) userMsg = "Endpoint not found (check URL).";
                         else if (status == 500) userMsg = "Server error (check function logs).";
                         else if (error instanceof com.android.volley.NoConnectionError) userMsg = "No internet / DNS failure.";
+
                         showSimpleAlert("Network error", userMsg + (body != null ? ("\nServer: " + body) : ""));
                     }
-
             ) {
                 @Override
                 public Map<String, String> getHeaders() {
-                    Map<String,String> h = new HashMap<>();
+                    Map<String, String> h = new HashMap<>();
                     h.put("Content-Type", "application/json");
                     h.put("Authorization", "Bearer " + SUPABASE_ANON_KEY);
                     return h;
                 }
             };
+
+            queue.add(request);
+
 
             queue.add(request);
             Toast.makeText(this, "Verifying...", Toast.LENGTH_SHORT).show();
