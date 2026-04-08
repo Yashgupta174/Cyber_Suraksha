@@ -38,11 +38,14 @@ public class PhishingAlertActivity extends AppCompatActivity {
         TextView tvTitle = findViewById(R.id.tvAlertTitle);
         TextView tvMessage = findViewById(R.id.tvAlertMessage);
         TextView tvScore = findViewById(R.id.tvAlertScore);
+        TextView tvUrl = findViewById(R.id.tvUrl);
         Button btnDismiss = findViewById(R.id.btnDismiss);
         Button btnDetails = findViewById(R.id.btnDetails);
 
         tvTitle.setText("⚠ " + (type != null ? type.toUpperCase() : "PHISHING"));
-        tvScore.setText("Risk: " + String.format("%.2f", riskScore));
+        tvScore.setText("Risk Score: " + String.format("%.2f", riskScore));
+        tvUrl.setText(url != null ? url : "Unknown Source");
+        
         // show short message (truncate if too long)
         if (text != null && text.length() > 300) {
             tvMessage.setText(text.substring(0, 300) + "...");

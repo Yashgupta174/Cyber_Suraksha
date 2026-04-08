@@ -2,4 +2,16 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Cyber Defense Palette -->
+    <color name="cyber_primary">#005FFF</color> <!-- Deep Electric Blue -->
+    <color name="cyber_accent">#00E5FF</color>  <!-- Neon Cyan -->
+    <color name="cyber_bg">#050B18</color>      <!-- Rich Dark Blue -->
+    <color name="cyber_card">#121B2B</color>    <!-- Card Background -->
+    <color name="cyber_hover">#1A2436</color>   <!-- Hover/Active State -->
+    <color name="cyber_success">#00C853</color> <!-- Emerald Green -->
+    <color name="cyber_danger">#FF3D00</color>  <!-- Vivid Red -->
+    <color name="cyber_warning">#FFD600</color> <!-- Cyber Yellow -->
+    <color name="cyber_text_primary">#FFFFFF</color>
+    <color name="cyber_text_secondary">#9FB7E6</color>
 </resources>

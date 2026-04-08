@@ -1,9 +1,32 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Cyber_Suraksha" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Deep Dark Background -->
+        <item name="android:windowBackground">@color/cyber_bg</item>
+        <item name="android:navigationBarColor">@color/cyber_bg</item>
+        <item name="android:statusBarColor">@color/cyber_bg</item>
+
+        <!-- Primary & Secondary -->
+        <item name="colorPrimary">@color/cyber_primary</item>
+        <item name="colorSecondary">@color/cyber_accent</item>
+        <item name="colorError">@color/cyber_danger</item>
+        <item name="colorSurface">@color/cyber_card</item>
+
+        <!-- Tooltip/Status Text -->
+        <item name="android:textColorPrimary">@color/cyber_text_primary</item>
+        <item name="android:textColorSecondary">@color/cyber_text_secondary</item>
     </style>
 
     <style name="Theme.Cyber_Suraksha" parent="Base.Theme.Cyber_Suraksha" />
+
+    <!-- Premium Button Styles -->
+    <style name="Widget.Cyber_Suraksha.Button" parent="Widget.Material3.Button">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cyber_Suraksha.SmallComponent</item>
+    </style>
+
+    <style name="ShapeAppearance.Cyber_Suraksha.SmallComponent" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSize">12dp</item>
+    </style>
 </resources>

@@ -5,330 +5,174 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingTop="24dp"
-    android:paddingBottom="24dp"
-    android:paddingStart="20dp"
-    android:paddingEnd="20dp"
-    android:background="@drawable/splash_bg"
+    android:background="@drawable/background_main"
     tools:context=".Welcome_activity">
 
-    <!-- top status text -->
-
-
-
-
-    <!-- Shield circle -->
-    <FrameLayout
-        android:id="@+id/shield_container"
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:background="@drawable/circle_icon_bg"
+    <!-- Top Design: Shield Illustration -->
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieShield"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/shield_animation"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="44dp">
-
-        <ImageView
-            android:id="@+id/iconShield"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:src="@drawable/ic_shield_outline"
-            android:tint="#74A8FF"
-            android:layout_gravity="center"/>
-    </FrameLayout>
+        android:layout_marginTop="60dp" />
 
     <!-- Title -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Welcome to CyberShield"
-        android:textColor="#FFFFFF"
-        android:textSize="22sp"
+        android:text="Secure Your Life"
+        android:textColor="@color/cyber_text_primary"
+        android:textSize="28sp"
         android:textStyle="bold"
         android:gravity="center"
-        app:layout_constraintTop_toBottomOf="@id/shield_container"
+        android:letterSpacing="0.05"
+        app:layout_constraintTop_toBottomOf="@id/lottieShield"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="22dp"/>
+        android:layout_marginTop="24dp"/>
 
-    <!-- Subtitle -->
     <TextView
         android:id="@+id/tvSubtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Your complete security solution for spam, phishing, and fraud protection"
-        android:textColor="#9FB7E6"
-        android:textSize="13sp"
+        android:text="AI-powered protection against phishing,\nspam, and financial fraud."
+        android:textColor="@color/cyber_text_secondary"
+        android:textSize="14sp"
         android:gravity="center"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
         app:layout_constraintTop_toBottomOf="@id/tvTitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="12dp"/>
+        android:layout_marginTop="8dp"/>
 
-    <!-- Scrollable area for cards -->
-    <ScrollView
-        android:id="@+id/scroll"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:fillViewport="true"
+    <!-- Features Area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
         app:layout_constraintTop_toBottomOf="@id/tvSubtitle"
-        app:layout_constraintBottom_toTopOf="@id/dots"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="12dp">
+        app:layout_constraintBottom_toTopOf="@id/next_button">
 
-        <LinearLayout
-            android:id="@+id/cards_container"
+        <!-- Card: Scam Blocker -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <!-- Card 1 -->
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            android:backgroundTint="@color/cyber_card"
+            app:strokeWidth="1dp"
+            app:strokeColor="#1AFFFFFF"
+            android:layout_marginBottom="12dp">
+            
             <LinearLayout
-                android:id="@+id/card1"
                 android:layout_width="match_parent"
-                android:layout_height="72dp"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@drawable/card_bg"
-                android:padding="12dp"
-                android:layout_marginTop="10dp">
-
-                <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/circle_icon_small">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_shield_outline"
-                        android:tint="#7FB6FF"/>
-                </FrameLayout>
-
+                android:padding="16dp"
+                android:gravity="center_vertical">
+                
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_lock"
+                    app:tint="@color/cyber_accent"/>
+                
                 <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical">
-
+                    android:layout_marginStart="16dp">
+                    
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Spam Protection"
-                        android:textSize="16sp"
-                        android:textColor="#E8F2FF"
-                        android:textStyle="bold" />
-
+                        android:text="24x7 Active Monitor"
+                        android:textColor="@color/cyber_text_primary"
+                        android:textStyle="bold"
+                        android:textSize="15sp"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Block spam messages from SMS, Email, and all messaging apps"
-                        android:textSize="12sp"
-                        android:textColor="#9FB7E6"
-                        android:layout_marginTop="4dp"/>
+                        android:text="Shielding you from malicious links"
+                        android:textColor="@color/cyber_text_secondary"
+                        android:textSize="12sp"/>
                 </LinearLayout>
             </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <!-- Card 2 -->
+        <!-- Card: Receipt Scanner -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            android:backgroundTint="@color/cyber_card"
+            app:strokeWidth="1dp"
+            app:strokeColor="#1AFFFFFF"
+            android:layout_marginBottom="12dp">
+
             <LinearLayout
-                android:id="@+id/card2"
                 android:layout_width="match_parent"
-                android:layout_height="72dp"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@drawable/card_bg"
-                android:padding="12dp"
-                android:layout_marginTop="10dp">
+                android:padding="16dp"
+                android:gravity="center_vertical">
 
-                <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/circle_icon_small">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_eye"
-                        android:tint="#7FB6FF"/>
-                </FrameLayout>
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_scan"
+                    app:tint="@color/cyber_accent"/>
 
                 <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical">
+                    android:layout_marginStart="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Fake UPI Detection"
-                        android:textSize="16sp"
-                        android:textColor="#E8F2FF"
-                        android:textStyle="bold" />
-
+                        android:text="Instant Receipt Scanner"
+                        android:textColor="@color/cyber_text_primary"
+                        android:textStyle="bold"
+                        android:textSize="15sp"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Detect manipulated payment screenshots and fake receipts"
-                        android:textSize="12sp"
-                        android:textColor="#9FB7E6"
-                        android:layout_marginTop="4dp"/>
+                        android:text="Verify a payment receipt in seconds"
+                        android:textColor="@color/cyber_text_secondary"
+                        android:textSize="12sp"/>
                 </LinearLayout>
             </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <!-- Card 3 -->
-            <LinearLayout
-                android:id="@+id/card3"
-                android:layout_width="match_parent"
-                android:layout_height="72dp"
-                android:orientation="horizontal"
-                android:background="@drawable/card_bg"
-                android:padding="12dp"
-                android:layout_marginTop="10dp">
-
-                <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/circle_icon_small">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_alert"
-                        android:tint="#7FB6FF"/>
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Phishing Guard"
-                        android:textSize="16sp"
-                        android:textColor="#E8F2FF"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Identify malicious URLs and phishing attempts in real-time"
-                        android:textSize="12sp"
-                        android:textColor="#9FB7E6"
-                        android:layout_marginTop="4dp"/>
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Card 4 -->
-            <LinearLayout
-                android:id="@+id/card4"
-                android:layout_width="match_parent"
-                android:layout_height="72dp"
-                android:orientation="horizontal"
-                android:background="@drawable/card_bg"
-                android:padding="12dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="8dp">
-
-                <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/circle_icon_small">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_lock"
-                        android:tint="#7FB6FF"/>
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="24/7 Protection"
-                        android:textSize="16sp"
-                        android:textColor="#E8F2FF"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Continuous monitoring running in the background"
-                        android:textSize="12sp"
-                        android:textColor="#9FB7E6"
-                        android:layout_marginTop="4dp"/>
-                </LinearLayout>
-            </LinearLayout>
-
-        </LinearLayout>
-    </ScrollView>
-
-    <!-- Dots indicator (above button) -->
-    <LinearLayout
-        android:id="@+id/dots"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@+id/get_started_button"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="12dp"
-        tools:ignore="UnknownId">
-
-        <View
-            android:layout_width="24dp"
-            android:layout_height="6dp"
-            android:background="@drawable/dot_active"
-            android:layout_margin="6dp"/>
-
-        <View
-            android:layout_width="24dp"
-            android:layout_height="6dp"
-            android:background="@drawable/dot_inactive"
-            android:layout_margin="6dp"/>
-
-        <View
-            android:layout_width="24dp"
-            android:layout_height="6dp"
-            android:background="@drawable/dot_inactive"
-            android:layout_margin="6dp"/>
     </LinearLayout>
 
-    <!-- Get Started button -->
-    <Button
+    <!-- Proceed Button -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/next_button"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:text="Enable Shield"
+        android:textSize="18sp"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        app:backgroundTint="@null"
+        android:background="@drawable/button_gradient_premium"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
-        android:text="Get Started"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
-        android:background="@drawable/button_gradient"
+        android:layout_marginBottom="32dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

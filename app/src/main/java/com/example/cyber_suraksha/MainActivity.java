@@ -11,6 +11,7 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.util.Log;
@@ -22,6 +23,8 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -70,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
 
     private ActivityResultLauncher<Uri> takePictureLauncher;
     private ActivityResultLauncher<String> requestCameraPermissionLauncher;
+    private ActivityResultLauncher<Intent> callScreeningRoleLauncher;
 
     private Uri photoUri;
     private File photoFile;
@@ -150,6 +154,18 @@ public class MainActivity extends AppCompatActivity {
                 }
         );
 
+        // Launcher for call screening role request
+        callScreeningRoleLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        Toast.makeText(this, "Call Guard Activated! Scam calls will be blocked.", Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(this, "Call Guard activation cancelled.", Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+
         View.OnClickListener openCameraListener = v -> {
             if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA)
                     != PackageManager.PERMISSION_GRANTED) {
@@ -161,6 +177,95 @@ public class MainActivity extends AppCompatActivity {
 
         if (featureScannerView != null) featureScannerView.setOnClickListener(openCameraListener);
         if (btnScanReceipt != null) btnScanReceipt.setOnClickListener(openCameraListener);
+
+        // AI Detection feature card listeners
+        View cardDeepfakeVideo = findViewById(R.id.feature_deepfake_video);
+        if (cardDeepfakeVideo != null) {
+            cardDeepfakeVideo.setOnClickListener(v -> {
+                Intent intent = new Intent(MainActivity.this, DeepfakeDetectorActivity.class);
+                startActivity(intent);
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            });
+        }
+
+        View cardAiImage = findViewById(R.id.feature_ai_image);
+        if (cardAiImage != null) {
+            cardAiImage.setOnClickListener(v -> {
+                Intent intent = new Intent(MainActivity.this, AiImageDetectorActivity.class);
+                startActivity(intent);
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            });
+        }
+
+        View cardDocumentDetector = findViewById(R.id.feature_document_detector);
+        if (cardDocumentDetector != null) {
+            cardDocumentDetector.setOnClickListener(v -> {
+                Intent intent = new Intent(MainActivity.this, DocumentFraudDetectorActivity.class);
+                startActivity(intent);
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            });
+        }
+
+        View featureCallGuard = findViewById(R.id.feature_call_guard);
+        if (featureCallGuard != null) {
+            featureCallGuard.setOnClickListener(v -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    android.app.role.RoleManager roleManager = (android.app.role.RoleManager) getSystemService(Context.ROLE_SERVICE);
+                    if (roleManager != null && roleManager.isRoleAvailable(android.app.role.RoleManager.ROLE_CALL_SCREENING)) {
+                        if (roleManager.isRoleHeld(android.app.role.RoleManager.ROLE_CALL_SCREENING)) {
+                            Toast.makeText(this, "Call Guard is already active!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Intent intent = roleManager.createRequestRoleIntent(android.app.role.RoleManager.ROLE_CALL_SCREENING);
+                            callScreeningRoleLauncher.launch(intent);
+                        }
+                    } else {
+                        Toast.makeText(this, "Call Guard not supported on this device.", Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    Toast.makeText(this, "Call Guard requires Android 10 or higher.", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        // Stats Hub click listener to open the Notification Log
+        View cardThreatsBlocked = findViewById(R.id.cardThreatsBlocked);
+        if (cardThreatsBlocked != null) {
+            cardThreatsBlocked.setOnClickListener(v -> {
+                Intent intent = new Intent(MainActivity.this, NotificationLogActivity.class);
+                startActivity(intent);
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            });
+        }
+
+        View cardThreatsScanned = findViewById(R.id.cardThreatsScanned);
+        if (cardThreatsScanned != null) {
+            cardThreatsScanned.setOnClickListener(v -> {
+                // Also opens the log (but could default to a different tab if implemented)
+                Intent intent = new Intent(MainActivity.this, NotificationLogActivity.class);
+                startActivity(intent);
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            });
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateDashboardStats();
+    }
+
+    private void updateDashboardStats() {
+        TextView tvBlocked = findViewById(R.id.tvBlocked);
+        TextView tvScanned = findViewById(R.id.tvScanned);
+        
+        if (tvBlocked != null && tvScanned != null) {
+            NotificationLogStore store = NotificationLogStore.get(this);
+            int totalScanned = store.loadAll().size();
+            int totalBlocked = store.countByVerdict("SCAM");
+            
+            tvScanned.setText(String.valueOf(totalScanned));
+            tvBlocked.setText(String.valueOf(totalBlocked));
+        }
     }
 
     // ---------- camera helpers ----------

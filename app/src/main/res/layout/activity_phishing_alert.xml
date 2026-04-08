@@ -5,85 +5,144 @@
     android:id="@+id/alert_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#B71C1C"
-    android:padding="12dp"
-    tools:context=".PhishingAlertActivity">
+    android:background="@drawable/background_main"
+    android:padding="24dp">
+
+    <!-- Warning Background Glow (Simulated) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#1AEE3D00" />
+
+    <ImageView
+        android:id="@+id/iconAlert"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/ic_alert"
+        app:tint="@color/cyber_danger"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="80dp" />
 
     <TextView
         android:id="@+id/tvAlertTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="⚠ PHISHING"
+        android:text="Threat Blocked"
+        android:textColor="@color/cyber_danger"
         android:textSize="28sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
         android:gravity="center"
-        android:paddingTop="36dp"
-        android:paddingBottom="12dp"
-        android:fontFamily="sans-serif-medium"
-        android:contentDescription="Alert title"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/iconAlert"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp" />
 
     <TextView
         android:id="@+id/tvAlertScore"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Risk: 0.75"
-        android:textColor="#FFEBEE"
+        android:text="Risk Score: 0.85"
+        android:textColor="@color/cyber_warning"
         android:textSize="14sp"
-        android:layout_marginTop="8dp"
-        android:layout_marginStart="24dp"
-        android:contentDescription="Risk score"
+        android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/tvAlertTitle"
-        app:layout_constraintStart_toStartOf="parent"/>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
 
     <TextView
-        android:id="@+id/tvAlertMessage"
+        android:id="@+id/tvAlertSubtitle"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:text="Detected message preview"
-        android:textColor="#FFF8F8"
-        android:textSize="16sp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="18dp"
-        android:padding="12dp"
-        android:contentDescription="Detected message preview"
+        android:layout_height="wrap_content"
+        android:text="A malicious link was detected and blocked by CyberShield Pro to protect your digital identity."
+        android:textColor="@color/cyber_text_secondary"
+        android:textSize="14sp"
+        android:gravity="center"
         app:layout_constraintTop_toBottomOf="@id/tvAlertScore"
-        app:layout_constraintBottom_toTopOf="@id/btnDismiss"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp" />
 
-    <Button
-        android:id="@+id/btnDismiss"
-        android:layout_width="0dp"
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardDetails"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Dismiss"
-        android:textAllCaps="false"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
+        app:cardCornerRadius="16dp"
+        android:backgroundTint="@color/cyber_card"
+        app:cardElevation="0dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="#1AFFFFFF"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@id/tvAlertSubtitle">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INCIDENT DETAILS"
+                android:textColor="@color/cyber_text_secondary"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1" />
+
+            <TextView
+                android:id="@+id/tvAlertMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Phishing Link Detected"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvUrl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="https://secure-bank-login.xyz/verify"
+                android:textColor="@color/cyber_accent"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout
+        android:id="@+id/buttonLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
         android:layout_marginBottom="24dp"
-        android:contentDescription="Dismiss alert"
-        app:layout_constraintBottom_toTopOf="@id/btnDetails"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintBottom_toBottomOf="parent">
 
-    <Button
-        android:id="@+id/btnDetails"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="View Details"
-        android:textAllCaps="false"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="36dp"
-        android:contentDescription="View alert details"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDetails"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="More Details"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/cyber_card"
+            app:cornerRadius="12dp"
+            android:layout_marginEnd="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDismiss"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="Stay Safe"
+            android:textAllCaps="false"
+            app:backgroundTint="@color/cyber_danger"
+            app:cornerRadius="12dp"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

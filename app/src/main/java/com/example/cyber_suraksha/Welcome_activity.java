@@ -1,10 +1,11 @@
-
-        package com.example.cyber_suraksha;
+package com.example.cyber_suraksha;
 
 import android.Manifest;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
@@ -14,6 +15,7 @@ import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
@@ -29,6 +31,7 @@ public class Welcome_activity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_welcome);
+        
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -36,57 +39,56 @@ public class Welcome_activity extends AppCompatActivity {
         });
 
         Button nextButton = findViewById(R.id.next_button);
-        nextButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (android.os.Build.VERSION.SDK_INT >= 33 &&
-                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-                                android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(
-                            Welcome_activity.this,
-                            new String[]{Manifest.permission.POST_NOTIFICATIONS},
-                            PERMISSION_REQUEST_CODE
-                    );
-                } else {
-                    openNotificationAccessSettings();
-                }
+        nextButton.setOnClickListener(v -> {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+                            PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        PERMISSION_REQUEST_CODE
+                );
+            } else {
+                openNotificationAccessSettings();
             }
         });
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == PERMISSION_REQUEST_CODE) {
-            if (grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 openNotificationAccessSettings();
             } else {
-                Toast.makeText(this, "Notification permission is required.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Notification permission is required for security alerts.", Toast.LENGTH_SHORT).show();
             }
         }
     }
 
     private void openNotificationAccessSettings() {
-        Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
-        startActivity(intent);
+        if (!isNotificationServiceEnabled(this)) {
+            Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
+            startActivity(intent);
+        } else {
+            goToMainActivity();
+        }
     }
 
     @Override
     protected void onPostResume() {
         super.onPostResume();
-        // Delay the check to allow system settings to update
+        // Check if permissions were granted while the user was in settings
         new Handler().postDelayed(() -> {
             if (hasAllPermissions() && isNotificationServiceEnabled(this)) {
-                goToReadyActivity();
-            } else {
-                Toast.makeText(this, "Please grant all permissions and enable notification access to continue.", Toast.LENGTH_SHORT).show();
+                goToMainActivity();
             }
-        }, 500); // 500ms delay
+        }, 800);
     }
 
     private boolean hasAllPermissions() {
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            return checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
         }
         return true;
     }
@@ -106,9 +108,11 @@ public class Welcome_activity extends AppCompatActivity {
         return false;
     }
 
-    private void goToReadyActivity() {
-        Intent intent = new Intent(Welcome_activity.this, Ready_Activity.class);
+    private void goToMainActivity() {
+        Intent intent = new Intent(this, MainActivity.class);
         startActivity(intent);
+        // Clean, smooth transition
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         finish();
     }
 }

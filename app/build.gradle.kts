@@ -43,13 +43,9 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
 
-    implementation("com.squareup.okhttp3:okhttp:4.10.0")
-
-    // ML Kit - Text Recognition (on-device)
-    implementation("com.google.mlkit:text-recognition:16.0.1")
-// Activity Result / AndroidX already assumed present in your project
-
-    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
-
-    implementation("com.android.volley:volley:1.2.1")
+    implementation(libs.okhttp)
+    implementation(libs.mlkit.text.recognition)
+    implementation(libs.play.services.mlkit.text.recognition)
+    implementation(libs.volley)
+    implementation(libs.lottie)
 }

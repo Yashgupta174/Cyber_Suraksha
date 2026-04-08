@@ -17,7 +17,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/ic_shield_outline"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ic_shield_outline"
         android:supportsRtl="true"
         android:theme="@style/Theme.Cyber_Suraksha"
         tools:targetApi="31">
@@ -33,7 +33,7 @@
 
         <service
             android:name=".MyNotificationListenerService"
-            android:exported="false"
+            android:exported="true"
             android:label="Cyber Suraksha"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
@@ -41,9 +41,15 @@
             </intent-filter>
         </service>
 
-        <activity
-            android:name=".Ready_Activity"
-            android:exported="false" />
+        <service
+            android:name=".IncomingCallScannerService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
         <activity
             android:name=".Welcome_activity"
             android:exported="false" />
@@ -59,6 +65,18 @@
         <activity
             android:name=".MainActivity"
             android:exported="true" />
+        <activity
+            android:name=".DeepfakeDetectorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AiImageDetectorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DocumentFraudDetectorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".NotificationLogActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
